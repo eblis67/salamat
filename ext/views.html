@@ -1,0 +1,97 @@
+<!-- ===== Salamat app extension views (injected before </main>) ===== -->
+<section class="view" id="view-more" aria-label="بیشتر">
+  <div class="page-intro"><div class="eyebrow">ابزارهای بیشتر</div><h1>بیشتر</h1><p>همهٔ بخش‌های دفتر سلامتت، یک‌جا. همه‌چیز فقط روی همین دستگاه می‌ماند.</p></div>
+  <div class="x-menu-grid">
+    <button class="x-menu-item" onclick="navigate('calendar')"><span class="x-menu-ico">📅</span><strong>تقویم و جستجو</strong><small>همهٔ ثبت‌ها روی تقویم + جستجوی کامل</small></button>
+    <button class="x-menu-item" onclick="navigate('trackers')"><span class="x-menu-ico">🧩</span><strong>ثبت‌های دلخواه من</strong><small>ردیاب‌های خودت را بساز و روزانه ثبت کن</small></button>
+    <button class="x-menu-item" onclick="navigate('vitals')"><span class="x-menu-ico">🩺</span><strong>نشانه‌های حیاتی</strong><small>فشار خون، قند خون و وزن با نمودار روند</small></button>
+    <button class="x-menu-item" onclick="navigate('labs')"><span class="x-menu-ico">🧪</span><strong>آزمایش‌ها</strong><small>نتیجهٔ آزمایش‌ها و روندشان، بدون تفسیر</small></button>
+    <button class="x-menu-item" onclick="navigate('visits')"><span class="x-menu-ico">👨‍⚕️</span><strong>ویزیت‌ها</strong><small>سابقهٔ ویزیت و عکس نسخه‌ها</small></button>
+    <button class="x-menu-item" onclick="navigate('docs')"><span class="x-menu-ico">🗂️</span><strong>کیف مدارک پزشکی</strong><small>آزمایش، نسخه، واکسن و بیمه</small></button>
+    <button class="x-menu-item" onclick="navigate('emergency')"><span class="x-menu-ico">🆘</span><strong>کارت اضطراری</strong><small>حساسیت‌ها، داروها و تماس اضطراری</small></button>
+    <button class="x-menu-item" onclick="navigate('bodymap')"><span class="x-menu-ico">🧍</span><strong>نقشهٔ بدن</strong><small>روی شکل بدن بزن و جای علامت را ثبت کن</small></button>
+    <button class="x-menu-item" onclick="navigate('pixels')"><span class="x-menu-ico">🎨</span><strong>سال من</strong><small>هر روز یک رنگ + مرور ماهانه</small></button>
+    <button class="x-menu-item" onclick="navigate('experiments')"><span class="x-menu-ico">🔬</span><strong>آزمایش‌های شخصی</strong><small>مقایسهٔ خام روزهای با و بدون یک عامل</small></button>
+    <button class="x-menu-item" onclick="navigate('report')"><span class="x-menu-ico">🖨️</span><strong>گزارش پزشک</strong><small>خلاصهٔ چاپی دوره + QR برای نشان‌دادن</small></button>
+  </div>
+</section>
+
+<section class="view" id="view-calendar" aria-label="تقویم و جستجو">
+  <div class="page-intro"><div class="eyebrow">همهٔ ثبت‌ها، یک‌جا</div><h1>تقویم و جستجو</h1><p>روی هر روز بزن تا همهٔ ثبت‌های آن روز را ببینی؛ یا در همهٔ دفترت جستجو کن.</p></div>
+  <article class="card">
+    <div class="card-head"><div><div class="card-title">جستجو در همهٔ ثبت‌ها</div><div class="card-hint">در یادداشت‌ها، علائم، داروها، کلیپ‌ها، ویزیت‌ها، آزمایش‌ها و برچسب‌ها</div></div></div>
+    <div class="x-search-row"><input id="x-search-input" type="search" placeholder="مثلاً: سردرد، امگا۳، کم‌خوابی…" oninput="xRenderSearch()"><select id="x-search-tag" onchange="xRenderSearch()"><option value="">همهٔ برچسب‌ها</option></select></div>
+    <div id="x-search-results"></div>
+  </article>
+  <article class="card">
+    <div class="x-cal-head"><button class="btn btn-outline x-cal-nav" onclick="xCalMove(-1)">ماه قبل</button><strong id="x-cal-title"></strong><button class="btn btn-outline x-cal-nav" onclick="xCalMove(1)">ماه بعد</button></div>
+    <div class="x-cal-grid" id="x-cal-grid"></div>
+    <div class="x-cal-legend"><span><i class="x-dot"></i> روزی که ثبت دارد</span></div>
+  </article>
+  <article class="card"><div class="card-head"><div><div class="card-title" id="x-day-title">جزئیات روز</div><div class="card-hint">خط زمانی همهٔ ثبت‌های این روز</div></div></div><div id="x-day-body"></div></article>
+</section>
+
+<section class="view" id="view-trackers" aria-label="ثبت‌های دلخواه">
+  <div class="page-intro"><div class="eyebrow">با کلمه‌های خودت</div><h1>ثبت‌های دلخواه من</h1><p>هر چیزی را که دوست داری دنبال کنی بساز: بله/نه، درجه‌ای یا عددی؛ و هر روز ثبتش کن.</p></div>
+  <article class="card"><div class="card-head"><div><div class="card-title">ثبت امروز</div><div class="card-hint" id="x-tracker-today-hint"></div></div><button class="btn btn-primary" onclick="xOpenTrackerForm()">+ ردیاب تازه</button></div><div id="x-tracker-today"></div></article>
+  <article class="card"><div class="card-head"><div><div class="card-title">ردیاب‌های من</div></div></div><div id="x-tracker-list"></div></article>
+</section>
+
+<section class="view" id="view-vitals" aria-label="نشانه‌های حیاتی">
+  <div class="page-intro"><div class="eyebrow">فقط ثبت و مرور روند</div><h1>نشانه‌های حیاتی</h1><p>فشار خون، قند خون و وزن را ثبت کن و روندشان را ببین. این برنامه هیچ‌کدام را تفسیر نمی‌کند.</p></div>
+  <div class="x-tabs"><button class="x-tab" data-vtab="bp" onclick="xSetVitalTab('bp')">فشار خون</button><button class="x-tab" data-vtab="sugar" onclick="xSetVitalTab('sugar')">قند خون</button><button class="x-tab" data-vtab="weight" onclick="xSetVitalTab('weight')">وزن</button></div>
+  <article class="card"><div class="card-head"><div><div class="card-title" id="x-vital-chart-title"></div><div class="card-hint">روند ثبت‌های اخیر</div></div><button class="btn btn-primary" onclick="xOpenVitalForm()">+ ثبت تازه</button></div><div id="x-vital-chart"></div><div id="x-vital-list"></div></article>
+</section>
+
+<section class="view" id="view-labs" aria-label="آزمایش‌ها">
+  <div class="page-intro"><div class="eyebrow">همان‌طور که روی برگهٔ آزمایش نوشته</div><h1>آزمایش‌ها</h1><p>نام، مقدار، واحد و بازهٔ مرجع را دقیقاً از روی گزارش خودت وارد کن. برنامه مقدارها را «طبیعی/غیرطبیعی» اعلام نمی‌کند و تفسیر نمی‌کند.</p></div>
+  <article class="card"><div class="card-head"><div><div class="card-title">روند یک آزمایش</div></div><button class="btn btn-primary" onclick="xOpenLabForm()">+ نتیجهٔ تازه</button></div>
+  <div class="x-search-row"><select id="x-lab-pick" onchange="xRenderLabs()"><option value="">یک آزمایش را انتخاب کن…</option></select></div>
+  <div id="x-lab-chart"></div></article>
+  <article class="card"><div class="card-head"><div><div class="card-title">همهٔ نتیجه‌ها</div></div></div><div id="x-lab-list"></div></article>
+</section>
+
+<section class="view" id="view-visits" aria-label="ویزیت‌ها">
+  <div class="page-intro"><div class="eyebrow">برای اینکه چیزی از قلم نیفتد</div><h1>ویزیت‌ها</h1><p>هر ویزیت را با گفتهٔ پزشک، پیگیری بعدی و عکس نسخه یا مدارکش نگه دار.</p></div>
+  <article class="card"><div class="card-head"><div><div class="card-title">سابقهٔ ویزیت‌ها</div></div><button class="btn btn-primary" onclick="xOpenVisitForm()">+ ویزیت تازه</button></div><div id="x-visit-list"></div></article>
+</section>
+
+<section class="view" id="view-docs" aria-label="کیف مدارک پزشکی">
+  <div class="page-intro"><div class="eyebrow">همهٔ مدارک، روی همین دستگاه</div><h1>کیف مدارک پزشکی</h1><p>عکس یا فایل آزمایش، نسخه، کارت واکسن و بیمه را بر اساس نوع و تاریخ نگه دار. هیچ فایلی به سرور فرستاده نمی‌شود.</p></div>
+  <article class="card"><div class="card-head"><div><div class="card-title">مدارک من</div></div><button class="btn btn-primary" onclick="xOpenDocForm()">+ مدرک تازه</button></div><div id="x-doc-list"></div></article>
+</section>
+
+<section class="view" id="view-emergency" aria-label="کارت اضطراری">
+  <div class="page-intro"><div class="eyebrow">برای روز مبادا</div><h1>کارت اضطراری پزشکی</h1><p>اطلاعات حیاتی‌ات روی یک صفحه؛ همان‌طور که خودت وارد می‌کنی.</p></div>
+  <div id="x-emergency-body"></div>
+</section>
+
+<section class="view" id="view-bodymap" aria-label="نقشهٔ بدن">
+  <div class="page-intro"><div class="eyebrow">فقط ثبت جای علامت</div><h1>نقشهٔ بدن</h1><p>روی ناحیه‌ای از شکل بدن بزن تا فرم «درد» با همان محل برایت باز شود. برنامه از روی محل، هیچ نتیجه‌گیری‌ای نمی‌کند.</p></div>
+  <article class="card"><div class="x-bodymap-wrap"><div><h3 class="x-bodymap-title">نمای جلو</h3><div id="x-bodymap-front"></div></div><div><h3 class="x-bodymap-title">نمای پشت</h3><div id="x-bodymap-back"></div></div></div></article>
+</section>
+
+<section class="view" id="view-pixels" aria-label="سال من">
+  <div class="page-intro"><div class="eyebrow">هر روز، یک رنگ</div><h1>سال من</h1><p>رنگ هر روز از روی «حال عمومی» همان روز است. روی هر خانه بزن تا جزئیات آن روز را در تقویم ببینی.</p></div>
+  <article class="card"><div class="x-cal-head"><button class="btn btn-outline x-cal-nav" onclick="xPixelsMove(-1)">سال قبل</button><strong id="x-pixels-title"></strong><button class="btn btn-outline x-cal-nav" onclick="xPixelsMove(1)">سال بعد</button></div><div id="x-pixels-grid"></div><div class="x-pixels-legend" id="x-pixels-legend"></div></article>
+  <article class="card"><div class="card-head"><div><div class="card-title">مرور این ماه</div><div class="card-hint">فقط عددهای ثبت‌شدهٔ خودت؛ بدون قضاوت</div></div></div><div id="x-month-review"></div></article>
+  <article class="card"><div class="card-head"><div><div class="card-title">رشتهٔ ثبت</div></div></div><div id="x-streak-body"></div></article>
+</section>
+
+<section class="view" id="view-experiments" aria-label="آزمایش‌های شخصی">
+  <div class="page-intro"><div class="eyebrow">مقایسهٔ خام، بدون نتیجه‌گیری</div><h1>آزمایش‌های شخصی</h1><p>یک عامل (مثلاً یک مکمل یا یک ردیاب بله/نه) و یک بازه انتخاب کن؛ برنامه فقط میانگین خام روزهای «با عامل» و «بدون عامل» را از ثبت‌های خودت نشان می‌دهد — نه می‌گوید بهتر شده‌ای نه بدتر، و هیچ توصیه‌ای نمی‌کند.</p></div>
+  <article class="card"><div class="card-head"><div><div class="card-title">آزمایش‌های من</div></div><button class="btn btn-primary" onclick="xOpenExperimentForm()">+ آزمایش تازه</button></div><div id="x-exp-list"></div></article>
+</section>
+
+<section class="view" id="view-report" aria-label="گزارش پزشک">
+  <div class="page-intro"><div class="eyebrow">آماده برای ویزیت</div><h1>گزارش پزشک</h1><p>خلاصهٔ یک دوره را بساز، چاپ کن یا به‌صورت PDF ذخیره کن؛ یا QR را روی صفحه نشان بده تا پزشک همان لحظه ببیند. QR همین‌جا و بدون اینترنت ساخته می‌شود.</p></div>
+  <article class="card"><div class="card-head"><div><div class="card-title">بازهٔ گزارش</div></div></div>
+    <div class="form-grid">
+      <div class="field"><label for="x-report-from">از تاریخ</label><input id="x-report-from" type="date"></div>
+      <div class="field"><label for="x-report-to">تا تاریخ</label><input id="x-report-to" type="date"></div>
+    </div>
+    <div class="settings-buttons" style="margin-top:12px"><button class="btn btn-primary" onclick="xRenderReport()">ساختن گزارش</button><button class="btn btn-outline" onclick="xPrintReport()">چاپ / ذخیرهٔ PDF</button><button class="btn btn-outline" onclick="xShowQR()">نمایش QR برای پزشک</button></div>
+    <div id="x-qr-box" class="x-qr-box hidden"></div>
+  </article>
+  <article class="card"><div id="x-report-body"><div class="empty-inline">بازه را انتخاب کن و «ساختن گزارش» را بزن.</div></div></article>
+</section>

@@ -1,0 +1,8 @@
+{
+  "appId": "app.salamat.android",
+  "appName": "سلامت من",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "always" }
+}
