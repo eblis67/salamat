@@ -48,6 +48,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          for f in sync-android.log build-android.log; do [ -f "$f" ] || echo "(step did not run)" > "$f"; done
           gh release create "ci-debug-${{ github.run_id }}-android" \
             sync-android.log build-android.log \
             --repo "$GITHUB_REPOSITORY" --prerelease \
@@ -91,6 +92,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          for f in sync-ios.log build-ios.log; do [ -f "$f" ] || echo "(step did not run)" > "$f"; done
           gh release create "ci-debug-${{ github.run_id }}-ios" \
             sync-ios.log build-ios.log \
             --repo "$GITHUB_REPOSITORY" --prerelease \
