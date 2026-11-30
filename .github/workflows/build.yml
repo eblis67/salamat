@@ -22,16 +22,36 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npx cap sync android
+      - name: Sync Android (with log capture)
+        run: |
+          { node -v; npm -v; java -version; ls android; } > sync-android.log 2>&1
+          set +e
+          npx cap sync android >> sync-android.log 2>&1
+          code=$?
+          cat sync-android.log
+          exit $code
       - name: Build release APK (unsigned here; signed with the permanent keystore before delivery)
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          set +e
+          ./gradlew assembleRelease --no-daemon > ../build-android.log 2>&1
+          code=$?
+          tail -60 ../build-android.log
+          exit $code
       - uses: actions/upload-artifact@v4
         with:
           name: salamat-apk
           path: android/app/build/outputs/apk/release/app-release-unsigned.apk
+      - name: Publish debug logs on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "ci-debug-${{ github.run_id }}-android" \
+            sync-android.log build-android.log \
+            --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "CI debug android ${{ github.run_id }}" --notes "debug logs" || true
 
   ios:
     runs-on: macos-15
@@ -42,12 +62,23 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npx cap sync ios
+      - name: Sync iOS (with log capture)
+        run: |
+          { node -v; npm -v; xcodebuild -version; ls ios/App; } > sync-ios.log 2>&1
+          set +e
+          npx cap sync ios >> sync-ios.log 2>&1
+          code=$?
+          cat sync-ios.log
+          exit $code
       - name: Build unsigned IPA
         run: |
+          set +e
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build > build-ios.log 2>&1
+          code=$?
+          tail -60 build-ios.log
+          if [ $code -ne 0 ]; then exit $code; fi
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
           zip -qry Salamat-1.0.0-iOS-unsigned.ipa Payload
@@ -55,6 +86,15 @@ jobs:
         with:
           name: salamat-ipa
           path: Salamat-1.0.0-iOS-unsigned.ipa
+      - name: Publish debug logs on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "ci-debug-${{ github.run_id }}-ios" \
+            sync-ios.log build-ios.log \
+            --repo "$GITHUB_REPOSITORY" --prerelease \
+            --title "CI debug ios ${{ github.run_id }}" --notes "debug logs" || true
 
   release:
     needs: [android, ios]
