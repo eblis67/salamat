@@ -25,7 +25,7 @@ android {
     signingConfigs {
         release {
             def props = new Properties()
-            def propsFile = rootProject.file('../../keystore.properties')
+            def propsFile = rootProject.file('../keystore.properties')
             if (propsFile.exists()) {
                 props.load(new FileInputStream(propsFile))
                 storeFile file(props['storeFile'])
@@ -38,7 +38,9 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.release
+            if (rootProject.file('../keystore.properties').exists()) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
