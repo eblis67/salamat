@@ -225,6 +225,38 @@ h1,h2,h3,.brand-name,.hero h2{letter-spacing:normal}
   input,select,textarea{color-scheme:dark}
 }
 
+/* ===== 1.0.1 fix: bottom nav fits ONE screen width — no horizontal scrolling, no clipped tab =====
+   Base rules made .mobile-nav a flex row with overflow-x:auto and .nav-btn flex:0 0 auto
+   min-width:52-54px, so 7 tabs needed ~408px and the last tab (تنظیمات) sat half off-screen.
+   Force an equal 7-column grid; buttons may shrink (min-width:0) so all 7 fit at 360px+. */
+@media(max-width:800px){
+  .mobile-nav{
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    justify-content:stretch;
+    overflow-x:hidden;
+    gap:0;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  }
+  .mobile-nav .nav-btn{
+    flex:1 1 0;
+    width:auto;
+    min-width:0;
+    min-height:54px;
+    padding:6px 0;
+    font-size:9.5px;
+    line-height:1.4;
+    gap:3px;
+  }
+  .mobile-nav .nav-btn svg{width:20px;height:20px}
+  .mobile-nav .nav-btn span:not(.nav-badge){
+    white-space:nowrap;
+    max-width:100%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+}
+
 </style>
 </head>
 <body>
