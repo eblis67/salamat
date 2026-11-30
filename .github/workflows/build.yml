@@ -82,11 +82,11 @@ jobs:
           if [ $code -ne 0 ]; then exit $code; fi
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -qry Salamat-1.0.2-iOS-unsigned.ipa Payload
+          zip -qry Salamat-1.0.3-iOS-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
           name: salamat-ipa
-          path: Salamat-1.0.2-iOS-unsigned.ipa
+          path: Salamat-1.0.3-iOS-unsigned.ipa
       - name: Publish debug logs on failure
         if: failure()
         env:
@@ -106,18 +106,18 @@ jobs:
         with:
           path: dist
           merge-multiple: true
-      - name: Publish release v1.0.2
+      - name: Publish release v1.0.3
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mv dist/app-release-unsigned.apk dist/Salamat-1.0.2-Android-unsigned.apk
-          gh release create v1.0.2 \
-            dist/Salamat-1.0.2-Android-unsigned.apk \
-            dist/Salamat-1.0.2-iOS-unsigned.ipa \
+          mv dist/app-release-unsigned.apk dist/Salamat-1.0.3-Android-unsigned.apk
+          gh release create v1.0.3 \
+            dist/Salamat-1.0.3-Android-unsigned.apk \
+            dist/Salamat-1.0.3-iOS-unsigned.ipa \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Salamat 1.0.2" \
-            --notes "Salamat Man 1.0.2 - app only: project tab removed from the bottom nav (6 roomier tabs); the project section stays, reachable from a row on the Today page. Website unchanged. Fully offline health notebook app (Android + iOS). The Android APK in this release is unsigned; it is signed with the permanent keystore before delivery." \
-          || gh release upload v1.0.2 \
-            dist/Salamat-1.0.2-Android-unsigned.apk \
-            dist/Salamat-1.0.2-iOS-unsigned.ipa \
+            --title "Salamat 1.0.3" \
+            --notes "Salamat Man 1.0.3 - app only: entries and symptoms merged into one bottom-nav button (5 tabs); both sections live on one page with an inner switcher. Website unchanged. Fully offline health notebook app (Android + iOS). The Android APK in this release is unsigned; it is signed with the permanent keystore before delivery." \
+          || gh release upload v1.0.3 \
+            dist/Salamat-1.0.3-Android-unsigned.apk \
+            dist/Salamat-1.0.3-iOS-unsigned.ipa \
             --repo "$GITHUB_REPOSITORY" --clobber

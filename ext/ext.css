@@ -166,14 +166,15 @@
   }
 }
 
-/* ===== 1.0.2 (APP ONLY): bottom bar = 6 tabs — roomier labels =====
+/* ===== 1.0.2→1.0.3 (APP ONLY): bottom bar = 5 tabs — roomier labels =====
    ext.js adds html.x-native only inside the native app; the website keeps the
-   1.0.1 seven-column bar above, پروژه included. In the app the rendered bar
-   holds exactly 6 buttons (پروژه and بیشتر are stripped by renderNav in
-   ext.js), so 6 equal columns and the label size can breathe again (10.5px). */
+   1.0.1 eight-column bar above, پروژه included. In the app the rendered bar
+   holds exactly 5 buttons (پروژه and بیشتر are stripped by renderNav in
+   ext.js; ثبت‌ها+علائم merged into one «ثبت و علائم» button in 1.0.3), so
+   5 equal columns and labels at 11px. */
 @media(max-width:800px){
-  html.x-native .mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
-  html.x-native .mobile-nav .nav-btn{font-size:10.5px}
+  html.x-native .mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+  html.x-native .mobile-nav .nav-btn{font-size:11px}
 }
 /* ===== 1.0.2: quiet entry rows on «امروز» (native app only; پروژه / بیشتر) ===== */
 .x-link-rows{margin:0 0 18px;border-top:1px solid #eff2ef}
