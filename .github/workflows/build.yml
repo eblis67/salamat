@@ -116,7 +116,7 @@ jobs:
             dist/Salamat-1.0.3-iOS-unsigned.ipa \
             --repo "$GITHUB_REPOSITORY" \
             --title "Salamat 1.0.3" \
-            --notes "Salamat Man 1.0.3 - app only: entries and symptoms merged into one bottom-nav button (5 tabs); both sections live on one page with an inner switcher. Website unchanged. Fully offline health notebook app (Android + iOS). The Android APK in this release is unsigned; it is signed with the permanent keystore before delivery." \
+            --notes "Salamat Man 1.0.3 - entries and symptoms merged into one nav button; both sections live on one page with an inner switcher (app bottom bar: 5 tabs; website: 7 tabs, project kept). Fully offline health notebook app (Android + iOS). The Android APK in this release is unsigned; it is signed with the permanent keystore before delivery." \
           || gh release upload v1.0.3 \
             dist/Salamat-1.0.3-Android-unsigned.apk \
             dist/Salamat-1.0.3-iOS-unsigned.ipa \

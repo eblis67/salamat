@@ -134,18 +134,19 @@
    Base rules made .mobile-nav a flex row with overflow-x:auto and .nav-btn flex:0 0 auto
    min-width:52-54px, so 7 tabs needed ~408px and the last tab (تنظیمات) sat half off-screen.
    Force an equal-column grid; buttons may shrink (min-width:0) so all fit at 360px+.
-   Column count = rendered buttons: on the WEB renderNav draws the 7 base tabs PLUS
-   the ext «بیشتر» button (ext.js pushes it into pages) = 8 buttons -> 8 columns, or
-   the 8th wraps onto a second row. In the native app the html.x-native rules below
-   override this to 6 columns (higher specificity), so the app is unaffected. */
+   Column count = rendered buttons: since 1.0.3 the WEB bar renders 7 buttons
+   (ثبت‌ها+علائم merged into «ثبت و علائم», پروژه and the ext «بیشتر» included)
+   -> 7 columns, labels 9px, slimmer side padding so the long merged label
+   fits at 360px. In the native app the html.x-native rules below override
+   this to 5 columns / 11px (higher specificity), so the app is unaffected. */
 @media(max-width:800px){
   .mobile-nav{
     display:grid;
-    grid-template-columns:repeat(8,minmax(0,1fr));
+    grid-template-columns:repeat(7,minmax(0,1fr));
     justify-content:stretch;
     overflow-x:hidden;
     gap:0;
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    padding:6px 2px calc(6px + env(safe-area-inset-bottom));
   }
   .mobile-nav .nav-btn{
     flex:1 1 0;
@@ -153,7 +154,7 @@
     min-width:0;
     min-height:54px;
     padding:6px 0;
-    font-size:9.5px;
+    font-size:9px;
     line-height:1.4;
     gap:3px;
   }
@@ -168,10 +169,10 @@
 
 /* ===== 1.0.2→1.0.3 (APP ONLY): bottom bar = 5 tabs — roomier labels =====
    ext.js adds html.x-native only inside the native app; the website keeps the
-   1.0.1 eight-column bar above, پروژه included. In the app the rendered bar
+   seven-column bar above, پروژه included. In the app the rendered bar
    holds exactly 5 buttons (پروژه and بیشتر are stripped by renderNav in
-   ext.js; ثبت‌ها+علائم merged into one «ثبت و علائم» button in 1.0.3), so
-   5 equal columns and labels at 11px. */
+   ext.js; ثبت‌ها+علائم merged into one «ثبت و علائم» button in 1.0.3 — the
+   merge itself applies to the website too), so 5 equal columns, labels 11px. */
 @media(max-width:800px){
   html.x-native .mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
   html.x-native .mobile-nav .nav-btn{font-size:11px}

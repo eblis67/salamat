@@ -75,7 +75,7 @@ window.exportJSON = function(){ baseExportJSON(); state.settings2.lastBackupAt =
 /* ---------- navigation for sub-views ---------- */
 icons.more = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>';
 if(!pages.some(p=>p[0]==='more')) pages.push(['more','بیشتر']);
-/* ---------- 1.0.3 (APP ONLY): merged «ثبت و علائم» page state ----------
+/* ---------- 1.0.3: merged «ثبت و علائم» page state (app AND website) ----------
    xLogTab is which half of the merged page is showing: 'entries' | 'symptoms'.
    Declared at top level so the inline pill onclick (xSetLogTab) can reach it. */
 let xLogTab = 'entries';
@@ -88,9 +88,9 @@ function xApplyLogTab(){
 function xSetLogTab(tab){ xLogTab = tab; xApplyLogTab(); }
 const baseNavigate = window.navigate;
 window.navigate = function(key){
-  /* 1.0.3 (APP ONLY): anything heading for «ثبت‌ها» or «علائم» lands on the
-     merged page instead, with the matching inner tab preselected. */
-  if(isNative() && (key === 'entries' || key === 'symptoms')){ xLogTab = key; key = 'log'; }
+  /* 1.0.3: anything heading for «ثبت‌ها» or «علائم» lands on the merged
+     page instead, with the matching inner tab preselected. */
+  if(key === 'entries' || key === 'symptoms'){ xLogTab = key; key = 'log'; }
   if(XSUB.includes(key) && key !== 'more'){
     xCurrentSub = key; activePage = 'more';
     document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active', v.id === 'view-'+key));
@@ -100,7 +100,7 @@ window.navigate = function(key){
   }
   xCurrentSub = (key === 'more') ? 'more' : null;
   baseNavigate(key);
-  if(isNative() && key === 'log') xApplyLogTab();
+  if(key === 'log') xApplyLogTab();
 };
 /* ---------- 1.0.2 (APP ONLY): «پروژه» leaves the navs ----------
    On the website nothing changes (7 base tabs + بیشتر, پروژه included).
@@ -108,7 +108,17 @@ window.navigate = function(key){
    The پروژه view itself is untouched and stays reachable from a quiet row on
    «امروز» (see xMountHome); the بیشتر hub stays in the sidebar and gets the
    same kind of row on «امروز» so no section is stranded on phone widths.
-   ---------- 1.0.3 (APP ONLY): «ثبت‌ها» + «علائم» merge into ONE nav button --
+   In the app the bottom bar then holds 6 buttons (before the 1.0.3 merge
+   below): امروز، ثبت‌ها، علائم، کلیپ‌ها، داروها، تنظیمات. */
+if(isNative()){
+  document.documentElement.classList.add('x-native');
+  const baseRenderNav = window.renderNav;
+  window.renderNav = function(){
+    baseRenderNav();
+    document.querySelectorAll('#mobileNav [data-page="project"], #mobileNav [data-page="more"], #sideNav [data-page="project"]').forEach(b=>b.remove());
+  };
+}
+/* ---------- 1.0.3: «ثبت‌ها» + «علائم» merge into ONE nav button (app + web) --
    `pages` loses the two separate entries and gains ['log','ثبت و علائم'] at
    the old entries slot, so both navs render the single merged button (the
    sidebar gets the same merge — nothing is stranded there either). The two
@@ -118,17 +128,11 @@ window.navigate = function(key){
    shows the selected half. navigate('entries'|'symptoms') is remapped to
    the merged page in the wrapper above, so every existing link/flow (e.g.
    «همهٔ ثبت‌ها ←» on امروز) lands with the right inner tab preselected.
-   Bottom bar ends up with exactly 5 buttons: امروز، ثبت و علائم، کلیپ‌ها،
-   داروها، تنظیمات — html.x-native switches the grid to 5 columns in ext.css. */
-if(isNative()){
-  document.documentElement.classList.add('x-native');
-  const baseRenderNav = window.renderNav;
-  window.renderNav = function(){
-    baseRenderNav();
-    document.querySelectorAll('#mobileNav [data-page="project"], #mobileNav [data-page="more"], #sideNav [data-page="project"]').forEach(b=>b.remove());
-  };
-  /* merged nav entry */
-  icons.log = icons.entries;
+   Bottom bar: the APP ends up with exactly 5 buttons (امروز، ثبت و علائم،
+   کلیپ‌ها، داروها، تنظیمات — پروژه/بیشتر stripped above), the WEBSITE with
+   7 (پروژه and بیشتر stay). ext.css gives each its column count. */
+icons.log = icons.entries;
+{
   const xEi = pages.findIndex(p=>p[0]==='entries');
   for(let i=pages.length-1;i>=0;i--){ if(pages[i][0]==='entries' || pages[i][0]==='symptoms') pages.splice(i,1); }
   if(xEi >= 0 && !pages.some(p=>p[0]==='log')) pages.splice(Math.min(xEi, pages.length), 0, ['log','ثبت و علائم']);
