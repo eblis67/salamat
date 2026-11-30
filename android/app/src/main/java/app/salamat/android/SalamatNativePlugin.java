@@ -1,6 +1,6 @@
 package app.salamat.android;
 
-import android.app.PrintManager;
+import android.print.PrintManager;
 import android.content.Context;
 import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
