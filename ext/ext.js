@@ -87,6 +87,22 @@ window.navigate = function(key){
   xCurrentSub = (key === 'more') ? 'more' : null;
   baseNavigate(key);
 };
+/* ---------- 1.0.2 (APP ONLY): «پروژه» leaves the navs; bottom bar = 6 tabs ----------
+   On the website nothing changes (7 base tabs + بیشتر, پروژه included).
+   In the native app: strip پروژه from both navs and بیشتر from the bottom bar,
+   so #mobileNav holds exactly امروز، ثبت‌ها، علائم، کلیپ‌ها، داروها، تنظیمات.
+   The پروژه view itself is untouched and stays reachable from a quiet row on
+   «امروز» (see xMountHome); the بیشتر hub stays in the sidebar and gets the
+   same kind of row on «امروز» so no section is stranded on phone widths.
+   html.x-native switches the bottom-bar grid to 6 columns in ext.css. */
+if(isNative()){
+  document.documentElement.classList.add('x-native');
+  const baseRenderNav = window.renderNav;
+  window.renderNav = function(){
+    baseRenderNav();
+    document.querySelectorAll('#mobileNav [data-page="project"], #mobileNav [data-page="more"], #sideNav [data-page="project"]').forEach(b=>b.remove());
+  };
+}
 function xRenderSub(key){
   ({calendar:xRenderCalendar, trackers:xRenderTrackers, vitals:xRenderVitals, labs:xRenderLabs,
     visits:xRenderVisits, docs:xRenderDocs, emergency:xRenderEmergency, bodymap:xRenderBodyMap,
@@ -221,6 +237,14 @@ function xMountHome(){
       <div id="x-quick-list" style="margin-top:8px"></div>
     </article>`;
   anchor.parentElement.insertBefore(wrap, anchor);
+  if(isNative()){
+    /* 1.0.2 (app only): پروژه and the بیشتر hub left the bottom bar — quiet entry rows here */
+    const rows = document.createElement('div'); rows.className = 'x-link-rows';
+    rows.innerHTML = `
+    <button class="x-link-row" id="x-project-row" onclick="navigate('project')"><span class="x-link-row-main"><strong>پروژه سلامت</strong><small>پرسش‌ها و یافته‌ها برای پزشک</small></span><span class="x-link-row-arrow">←</span></button>
+    <button class="x-link-row" id="x-more-row" onclick="navigate('more')"><span class="x-link-row-main"><strong>بیشتر</strong><small>تقویم، نشانه‌های حیاتی، آزمایش‌ها، ویزیت‌ها و…</small></span><span class="x-link-row-arrow">←</span></button>`;
+    wrap.appendChild(rows);
+  }
   if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) document.getElementById('x-stt-btn')?.classList.remove('hidden');
 }
 function xRenderHomeExt(){

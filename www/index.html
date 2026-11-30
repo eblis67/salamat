@@ -228,11 +228,15 @@ h1,h2,h3,.brand-name,.hero h2{letter-spacing:normal}
 /* ===== 1.0.1 fix: bottom nav fits ONE screen width — no horizontal scrolling, no clipped tab =====
    Base rules made .mobile-nav a flex row with overflow-x:auto and .nav-btn flex:0 0 auto
    min-width:52-54px, so 7 tabs needed ~408px and the last tab (تنظیمات) sat half off-screen.
-   Force an equal 7-column grid; buttons may shrink (min-width:0) so all 7 fit at 360px+. */
+   Force an equal-column grid; buttons may shrink (min-width:0) so all fit at 360px+.
+   Column count = rendered buttons: on the WEB renderNav draws the 7 base tabs PLUS
+   the ext «بیشتر» button (ext.js pushes it into pages) = 8 buttons -> 8 columns, or
+   the 8th wraps onto a second row. In the native app the html.x-native rules below
+   override this to 6 columns (higher specificity), so the app is unaffected. */
 @media(max-width:800px){
   .mobile-nav{
     display:grid;
-    grid-template-columns:repeat(7,minmax(0,1fr));
+    grid-template-columns:repeat(8,minmax(0,1fr));
     justify-content:stretch;
     overflow-x:hidden;
     gap:0;
@@ -256,6 +260,23 @@ h1,h2,h3,.brand-name,.hero h2{letter-spacing:normal}
     text-overflow:ellipsis;
   }
 }
+
+/* ===== 1.0.2 (APP ONLY): bottom bar = 6 tabs — roomier labels =====
+   ext.js adds html.x-native only inside the native app; the website keeps the
+   1.0.1 seven-column bar above, پروژه included. In the app the rendered bar
+   holds exactly 6 buttons (پروژه and بیشتر are stripped by renderNav in
+   ext.js), so 6 equal columns and the label size can breathe again (10.5px). */
+@media(max-width:800px){
+  html.x-native .mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}
+  html.x-native .mobile-nav .nav-btn{font-size:10.5px}
+}
+/* ===== 1.0.2: quiet entry rows on «امروز» (native app only; پروژه / بیشتر) ===== */
+.x-link-rows{margin:0 0 18px;border-top:1px solid #eff2ef}
+.x-link-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;background:transparent;border:0;border-bottom:1px solid #eff2ef;padding:13px 2px;text-align:right;color:var(--ink);cursor:pointer;font:inherit}
+.x-link-row-main{min-width:0}
+.x-link-row-main strong{display:block;font-size:12.5px;font-weight:700}
+.x-link-row-main small{display:block;font-size:11px;color:#97a39e;margin-top:1px}
+.x-link-row-arrow{color:#a7b3ad;flex:none}
 
 </style>
 </head>
@@ -622,6 +643,22 @@ window.navigate = function(key){
   xCurrentSub = (key === 'more') ? 'more' : null;
   baseNavigate(key);
 };
+/* ---------- 1.0.2 (APP ONLY): «پروژه» leaves the navs; bottom bar = 6 tabs ----------
+   On the website nothing changes (7 base tabs + بیشتر, پروژه included).
+   In the native app: strip پروژه from both navs and بیشتر from the bottom bar,
+   so #mobileNav holds exactly امروز، ثبت‌ها، علائم، کلیپ‌ها، داروها، تنظیمات.
+   The پروژه view itself is untouched and stays reachable from a quiet row on
+   «امروز» (see xMountHome); the بیشتر hub stays in the sidebar and gets the
+   same kind of row on «امروز» so no section is stranded on phone widths.
+   html.x-native switches the bottom-bar grid to 6 columns in ext.css. */
+if(isNative()){
+  document.documentElement.classList.add('x-native');
+  const baseRenderNav = window.renderNav;
+  window.renderNav = function(){
+    baseRenderNav();
+    document.querySelectorAll('#mobileNav [data-page="project"], #mobileNav [data-page="more"], #sideNav [data-page="project"]').forEach(b=>b.remove());
+  };
+}
 function xRenderSub(key){
   ({calendar:xRenderCalendar, trackers:xRenderTrackers, vitals:xRenderVitals, labs:xRenderLabs,
     visits:xRenderVisits, docs:xRenderDocs, emergency:xRenderEmergency, bodymap:xRenderBodyMap,
@@ -756,6 +793,14 @@ function xMountHome(){
       <div id="x-quick-list" style="margin-top:8px"></div>
     </article>`;
   anchor.parentElement.insertBefore(wrap, anchor);
+  if(isNative()){
+    /* 1.0.2 (app only): پروژه and the بیشتر hub left the bottom bar — quiet entry rows here */
+    const rows = document.createElement('div'); rows.className = 'x-link-rows';
+    rows.innerHTML = `
+    <button class="x-link-row" id="x-project-row" onclick="navigate('project')"><span class="x-link-row-main"><strong>پروژه سلامت</strong><small>پرسش‌ها و یافته‌ها برای پزشک</small></span><span class="x-link-row-arrow">←</span></button>
+    <button class="x-link-row" id="x-more-row" onclick="navigate('more')"><span class="x-link-row-main"><strong>بیشتر</strong><small>تقویم، نشانه‌های حیاتی، آزمایش‌ها، ویزیت‌ها و…</small></span><span class="x-link-row-arrow">←</span></button>`;
+    wrap.appendChild(rows);
+  }
   if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) document.getElementById('x-stt-btn')?.classList.remove('hidden');
 }
 function xRenderHomeExt(){
